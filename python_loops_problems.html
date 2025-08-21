@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>50 Python Basic Problems</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{
+      --bg:#f4f6f9;--card:#fff;--primary:#0077b6;--primary-2:#4a90e2;--ink:#333;
+    }
+    *{box-sizing:border-box}
+    body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;margin:0;background:var(--bg);color:var(--ink)}
+    header{background:linear-gradient(135deg,var(--primary-2),var(--primary));color:#fff;text-align:center;padding:32px 20px;border-bottom-left-radius:40px;border-bottom-right-radius:40px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+    header h1{margin:0 0 6px;font-size:2rem}
+    .container{max-width:980px;margin:28px auto;padding:0 18px}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+    .search{flex:1;min-width:220px}
+    .search input{width:100%;padding:10px 12px;border-radius:12px;border:1px solid #cfd8e3}
+    .filter{display:flex;gap:8px;align-items:center}
+    .pill{padding:8px 12px;border-radius:999px;border:1px solid #cfd8e3;background:#fff;cursor:pointer}
+    .problem{background:var(--card);margin-bottom:22px;padding:18px;border-radius:16px;box-shadow:0 4px 8px rgba(0,0,0,.08);transition:transform .15s ease}
+    .problem:hover{transform:translateY(-1px)}
+    .problem h3{margin:0 0 10px;color:var(--primary)}
+    .meta{font-size:.9rem;color:#66758a;margin-bottom:8px}
+    .solution{display:none;margin-top:14px;background:#f0f8ff;padding:14px;border-radius:12px;border-left:4px solid var(--primary)}
+    pre{background:#0f172a;color:#e5e7eb;padding:12px;border-radius:10px;overflow-x:auto;line-height:1.4}
+    button{background:var(--primary);border:none;color:#fff;padding:8px 14px;border-radius:999px;font-size:14px;cursor:pointer;transition:background .25s}
+    button:hover{background:#005f86}
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+    .row .half{flex:1;min-width:260px}
+    .hide{display:none}
+  </style>
+  <script>
+    function toggleSolution(id){
+      const el=document.getElementById(id);
+      el.style.display = el.style.display === 'none' || el.style.display === '' ? 'block' : 'none';
+    }
+    function filterProblems(){
+      const q=(document.getElementById('q').value||'').toLowerCase();
+      const cards=[...document.querySelectorAll('.problem')];
+      cards.forEach(c=>{
+        const text=c.innerText.toLowerCase();
+        c.style.display = text.includes(q) ? '' : 'none';
+      });
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>📘 50 Basic Python Problems (Conditionals & Loops Only)</h1>
+    <p>Click the eye button 👁 to reveal solutions — each shows <b>Brute Force</b> and an <b>Optimized</b> variant.</p>
+  </header>
+
+  <div class="container">
+    <div class="toolbar">
+      <div class="search"><input id="q" placeholder="Search problems (e.g., prime, pattern, list)" oninput="filterProblems()"/></div>
+      <div class="filter">
+        <span class="pill" onclick="document.getElementById('q').value='prime';filterProblems()">Prime</span>
+        <span class="pill" onclick="document.getElementById('q').value='pattern';filterProblems()">Pattern</span>
+        <span class="pill" onclick="document.getElementById('q').value='string';filterProblems()">String</span>
+        <span class="pill" onclick="document.getElementById('q').value='list';filterProblems()">List</span>
+      </div>
+    </div>
+
+    <!-- 1 -->
+    <div class="problem">
+      <h3>1. Print the first 10 natural numbers</h3>
+      <div class="meta">Loops</div>
+      <button onclick="toggleSolution('sol1')">👁 Show/Hide Solution</button>
+      <div id="sol1" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>for i in range(1, 11):
+    print(i)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>print(*range(1, 11))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="problem">
+      <h3>2. Sum of first N natural numbers</h3>
+      <div class="meta">Loops, Arithmetic</div>
+      <button onclick="toggleSolution('sol2')">👁 Show/Hide Solution</button>
+      <div id="sol2" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>n = int(input())
+s = 0
+for i in range(1, n+1):
+    s += i
+print(s)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>n = int(input())
+print(n*(n+1)//2)</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="problem">
+      <h3>3. Factorial of a number</h3>
+      <div class="meta">Loops</div>
+      <button onclick="toggleSolution('sol3')">👁 Show/Hide Solution</button>
+      <div id="sol3" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>n = int(input())
+f = 1
+for i in range(1, n+1):
+    f *= i
+print(f)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>import math
+n = int(input())
+print(math.factorial(n))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="problem">
+      <h3>4. Multiplication table of N (1..10)</h3>
+      <div class="meta">Loops</div>
+      <button onclick="toggleSolution('sol4')">👁 Show/Hide Solution</button>
+      <div id="sol4" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>n = int(input())
+for i in range(1, 11):
+    print(n, 'x', i, '=', n*i)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>n = int(input())
+print('\n'.join(f"{n} x {i} = {n*i}" for i in range(1, 11)))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="problem">
+      <h3>5. Reverse an integer</h3>
+      <div class="meta">Loops, Arithmetic</div>
+      <button onclick="toggleSolution('sol5')">👁 Show/Hide Solution</button>
+      <div id="sol5" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>n = int(input())
+rev = 0
+while n > 0:
+    rev = rev*10 + n%10
+    n //= 10
+print(rev)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>print(input()[::-1])</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="problem">
+      <h3>6. Check if a number is prime</h3>
+      <div class="meta">Conditionals, Loops</div>
+      <button onclick="toggleSolution('sol6')">👁 Show/Hide Solution</button>
+      <div id="sol6" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>n = int(input())
+if n < 2:
+    print('Not Prime')
+else:
+    ok = True
+    for i in range(2, n):
+        if n % i == 0:
+            ok = False; break
+    print('Prime' if ok else 'Not Prime')</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>import math
+n = int(input())
+if n < 2:
+    print('Not Prime')
+else:
+    ok = True
+    for i in range(2, int(math.isqrt(n))+1):
+        if n % i == 0:
+            ok = False; break
+    print('Prime' if ok else 'Not Prime')</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="problem">
+      <h3>7. GCD of two numbers</h3>
+      <div class="meta">Loops</div>
+      <button onclick="toggleSolution('sol7')">👁 Show/Hide Solution</button>
+      <div id="sol7" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>a,b = map(int, input().split())
+ans = 1
+for i in range(1, min(a,b)+1):
+    if a%i==0 and b%i==0:
+        ans = i
+print(ans)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>import math
+a,b = map(int, input().split())
+print(math.gcd(a,b))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="problem">
+      <h3>8. Check palindrome string</h3>
+      <div class="meta">Strings, Conditionals</div>
+      <button onclick="toggleSolution('sol8')">👁 Show/Hide Solution</button>
+      <div id="sol8" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>s = input().strip()
+rev = ''
+for ch in s:
+    rev = ch + rev
+print('Palindrome' if s == rev else 'Not Palindrome')</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>s = input().strip()
+print('Palindrome' if s == s[::-1] else 'Not Palindrome')</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="problem">
+      <h3>9. Fibonacci series up to N terms</h3>
+      <div class="meta">Loops</div>
+      <button onclick="toggleSolution('sol9')">👁 Show/Hide Solution</button>
+      <div id="sol9" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>n = int(input())
+a,b = 0,1
+for _ in range(n):
+    print(a, end=' ')
+    a,b = b,a+b</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>def fib(n):
+    a,b = 0,1
+    for _ in range(n):
+        yield a
+        a,b = b,a+b
+print(*fib(int(input())))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="problem">
+      <h3>10. Largest of three numbers</h3>
+      <div class="meta">Conditionals</div>
+      <button onclick="toggleSolution('sol10')">👁 Show/Hide Solution</button>
+      <div id="sol10" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>a,b,c = map(int, input().split())
+if a>=b and a>=c: print(a)
+elif b>=a and b>=c: print(b)
+else: print(c)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>a,b,c = map(int, input().split())
+print(max(a,b,c))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11 -->
+    <div class="problem">
+      <h3>11. Count digits of an integer</h3>
+      <div class="meta">Loops</div>
+      <button onclick="toggleSolution('sol11')">👁 Show/Hide Solution</button>
+      <div id="sol11" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>n = int(input())
+if n == 0:
+    print(1)
+else:
+    c = 0
+    while n:
+        c += 1
+        n //= 10
+    print(c)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>s = input().strip()
+print(len(s.lstrip('-')))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12 -->
+    <div class="problem">
+      <h3>12. Sum of digits of an integer</h3>
+      <div class="meta">Loops</div>
+      <button onclick="toggleSolution('sol12')">👁 Show/Hide Solution</button>
+      <div id="sol12" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>n = int(input())
+s = 0
+n = abs(n)
+while n:
+    s += n%10
+    n //= 10
+print(s)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>print(sum(int(ch) for ch in input().strip() if ch.isdigit()))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 13 -->
+    <div class="problem">
+      <h3>13. Check Armstrong number (n-digit)</h3>
+      <div class="meta">Loops, Conditionals</div>
+      <button onclick="toggleSolution('sol13')">👁 Show/Hide Solution</button>
+      <div id="sol13" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>x = input().strip()
+n = int(x)
+p = len(x)
+s = 0
+t = n
+while t:
+    d = t%10
+    # power via loop
+    powv = 1
+    for _ in range(p):
+        powv *= d
+    s += powv
+    t //= 10
+print('Armstrong' if s==n else 'Not Armstrong')</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>x = input().strip()
+n = int(x)
+p = len(x)
+print('Armstrong' if sum(int(c)**p for c in x)==n else 'Not Armstrong')</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 14 -->
+    <div class="problem">
+      <h3>14. Check leap year</h3>
+      <div class="meta">Conditionals</div>
+      <button onclick="toggleSolution('sol14')">👁 Show/Hide Solution</button>
+      <div id="sol14" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>y = int(input())
+if (y%400==0) or (y%4==0 and y%100!=0):
+    print('Leap')
+else:
+    print('Not Leap')</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>y = int(input())
+print('Leap' if (y%400==0) or (y%4==0 and y%100!=0) else 'Not Leap')</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 15 -->
+    <div class="problem">
+      <h3>15. Print even numbers up to N</h3>
+      <div class="meta">Loops</div>
+      <button onclick="toggleSolution('sol15')">👁 Show/Hide Solution</button>
+      <div id="sol15" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>n = int(input())
+for i in range(1, n+1):
+    if i%2==0:
+        print(i, end=' ')</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>n = int(input())
+print(*range(2, n+1, 2))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 16 -->
+    <div class="problem">
+      <h3>16. Print odd numbers up to N</h3>
+      <div class="meta">Loops</div>
+      <button onclick="toggleSolution('sol16')">👁 Show/Hide Solution</button>
+      <div id="sol16" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>n = int(input())
+for i in range(1, n+1):
+    if i%2==1:
+        print(i, end=' ')</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>n = int(input())
+print(*range(1, n+1, 2))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 17 -->
+    <div class="problem">
+      <h3>17. Sum of even numbers up to N</h3>
+      <div class="meta">Loops, Arithmetic</div>
+      <button onclick="toggleSolution('sol17')">👁 Show/Hide Solution</button>
+      <div id="sol17" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>n = int(input())
+s = 0
+for i in range(2, n+1, 2):
+    s += i
+print(s)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>n = int(input())
+k = n//2
+print(k*(k+1))  # sum of first k evens = k(k+1)</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 18 -->
+    <div class="problem">
+      <h3>18. Sum of odd numbers up to N</h3>
+      <div class="meta">Loops, Arithmetic</div>
+      <button onclick="toggleSolution('sol18')">👁 Show/Hide Solution</button>
+      <div id="sol18" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>n = int(input())
+s = 0
+for i in range(1, n+1, 2):
+    s += i
+print(s)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>n = int(input())
+k = (n+1)//2
+print(k*k)  # sum of first k odds = k^2</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 19 -->
+    <div class="problem">
+      <h3>19. Count vowels in a string</h3>
+      <div class="meta">Strings, Loops</div>
+      <button onclick="toggleSolution('sol19')">👁 Show/Hide Solution</button>
+      <div id="sol19" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>s = input().lower()
+v = 0
+for ch in s:
+    if ch in 'aeiou':
+        v += 1
+print(v)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>s = input().lower()
+print(sum(ch in 'aeiou' for ch in s))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 20 -->
+    <div class="problem">
+      <h3>20. Print all factors of N</h3>
+      <div class="meta">Loops</div>
+      <button onclick="toggleSolution('sol20')">👁 Show/Hide Solution</button>
+      <div id="sol20" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>n = int(input())
+for i in range(1, n+1):
+    if n % i == 0:
+        print(i, end=' ')</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>import math
+n = int(input())
+res = []
+for i in range(1, int(math.isqrt(n))+1):
+    if n % i == 0:
+        res.append(i)
+        if i*i != n:
+            res.append(n//i)
+print(*sorted(res))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 21 -->
+    <div class="problem">
+      <h3>21. Check perfect number</h3>
+      <div class="meta">Loops, Conditionals</div>
+      <button onclick="toggleSolution('sol21')">👁 Show/Hide Solution</button>
+      <div id="sol21" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>n = int(input())
+s = 0
+for i in range(1, n):
+    if n % i == 0:
+        s += i
+print('Perfect' if s==n else 'Not Perfect')</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>import math
+n = int(input())
+s = 1 if n>1 else 0
+for i in range(2, int(math.isqrt(n))+1):
+    if n % i == 0:
+        s += i
+        if i*i != n:
+            s += n//i
+print('Perfect' if s==n else 'Not Perfect')</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 22 -->
+    <div class="problem">
+      <h3>22. Prime numbers in a range [L, R]</h3>
+      <div class="meta">Loops</div>
+      <button onclick="toggleSolution('sol22')">👁 Show/Hide Solution</button>
+      <div id="sol22" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>L, R = map(int, input().split())
+for n in range(L, R+1):
+    if n < 2: continue
+    ok = True
+    for i in range(2, n):
+      if n % i == 0:
+        ok = False; break
+    if ok: print(n, end=' ')</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>import math
+L, R = map(int, input().split())
+for n in range(L, R+1):
+    if n < 2: continue
+    ok = True
+    for i in range(2, int(math.isqrt(n))+1):
+        if n % i == 0:
+            ok = False; break
+    if ok: print(n, end=' ')</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 23 -->
+    <div class="problem">
+      <h3>23. LCM of two numbers</h3>
+      <div class="meta">Loops/Math</div>
+      <button onclick="toggleSolution('sol23')">👁 Show/Hide Solution</button>
+      <div id="sol23" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>a,b = map(int, input().split())
+m = max(a,b)
+while True:
+    if m%a==0 and m%b==0:
+        print(m); break
+    m += 1</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>import math
+a,b = map(int, input().split())
+print(a*b // math.gcd(a,b))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 24 -->
+    <div class="problem">
+      <h3>24. Strong number check (sum of factorial of digits)</h3>
+      <div class="meta">Loops</div>
+      <button onclick="toggleSolution('sol24')">👁 Show/Hide Solution</button>
+      <div id="sol24" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>n = int(input())
+orig = n
+s = 0
+while n:
+    d = n%10
+    f = 1
+    for i in range(1, d+1):
+        f *= i
+    s += f
+    n //= 10
+print('Strong' if s==orig else 'Not Strong')</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>import math
+n = input().strip()
+print('Strong' if sum(math.factorial(int(c)) for c in n)==int(n) else 'Not Strong')</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 25 -->
+    <div class="problem">
+      <h3>25. Count words in a sentence</h3>
+      <div class="meta">Strings</div>
+      <button onclick="toggleSolution('sol25')">👁 Show/Hide Solution</button>
+      <div id="sol25" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>s = input().strip()
+count, inword = 0, False
+for ch in s + ' ':
+    if ch.isspace():
+        if inword: count += 1
+        inword = False
+    else:
+        inword = True
+print(count)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>print(len(input().split()))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 26 -->
+    <div class="problem">
+      <h3>26. Remove spaces from a string</h3>
+      <div class="meta">Strings</div>
+      <button onclick="toggleSolution('sol26')">👁 Show/Hide Solution</button>
+      <div id="sol26" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>s = input()
+res = ''
+for ch in s:
+    if ch != ' ':
+        res += ch
+print(res)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>print(input().replace(' ', ''))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 27 -->
+    <div class="problem">
+      <h3>27. Character frequency dictionary</h3>
+      <div class="meta">Strings, Loops</div>
+      <button onclick="toggleSolution('sol27')">👁 Show/Hide Solution</button>
+      <div id="sol27" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>s = input().strip()
+f = {}
+for ch in s:
+    if ch in f: f[ch] += 1
+    else: f[ch] = 1
+print(f)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>from collections import Counter
+print(dict(Counter(input().strip())))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 28 -->
+    <div class="problem">
+      <h3>28. Maximum of a list</h3>
+      <div class="meta">Lists, Loops</div>
+      <button onclick="toggleSolution('sol28')">👁 Show/Hide Solution</button>
+      <div id="sol28" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>arr = list(map(int, input().split()))
+mx = arr[0]
+for x in arr:
+    if x > mx:
+        mx = x
+print(mx)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>print(max(map(int, input().split())))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 29 -->
+    <div class="problem">
+      <h3>29. Second largest in a list</h3>
+      <div class="meta">Lists, Loops</div>
+      <button onclick="toggleSolution('sol29')">👁 Show/Hide Solution</button>
+      <div id="sol29" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>arr = list(map(int, input().split()))
+first = second = -10**18
+for x in arr:
+    if x > first:
+        second, first = first, x
+    elif first > x > second:
+        second = x
+print(second)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>arr = sorted(set(map(int, input().split())))
+print(arr[-2] if len(arr) > 1 else arr[0])</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 30 -->
+    <div class="problem">
+      <h3>30. Bubble sort (ascending)</h3>
+      <div class="meta">Lists, Loops</div>
+      <button onclick="toggleSolution('sol30')">👁 Show/Hide Solution</button>
+      <div id="sol30" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>a = list(map(int, input().split()))
+for i in range(len(a)):
+    for j in range(0, len(a)-i-1):
+        if a[j] > a[j+1]:
+            a[j], a[j+1] = a[j+1], a[j]
+print(*a)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>print(*sorted(map(int, input().split())))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 31 -->
+    <div class="problem">
+      <h3>31. Merge two lists and remove duplicates</h3>
+      <div class="meta">Lists</div>
+      <button onclick="toggleSolution('sol31')">👁 Show/Hide Solution</button>
+      <div id="sol31" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>a = list(map(int, input().split()))
+b = list(map(int, input().split()))
+res = []
+for x in a + b:
+    if x not in res:
+        res.append(x)
+print(*res)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>a = list(map(int, input().split()))
+b = list(map(int, input().split()))
+print(*sorted(set(a+b)))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 32 -->
+    <div class="problem">
+      <h3>32. Check if substring exists</h3>
+      <div class="meta">Strings</div>
+      <button onclick="toggleSolution('sol32')">👁 Show/Hide Solution</button>
+      <div id="sol32" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>s = input().strip()
+sub = input().strip()
+found = False
+for i in range(len(s)-len(sub)+1):
+    ok = True
+    for j in range(len(sub)):
+        if s[i+j] != sub[j]:
+            ok = False; break
+    if ok: found = True; break
+print('Yes' if found else 'No')</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>s = input().strip(); sub = input().strip()
+print('Yes' if sub in s else 'No')</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 33 -->
+    <div class="problem">
+      <h3>33. Count vowels & consonants</h3>
+      <div class="meta">Strings</div>
+      <button onclick="toggleSolution('sol33')">👁 Show/Hide Solution</button>
+      <div id="sol33" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>s = input().lower()
+v=c=0
+for ch in s:
+    if ch.isalpha():
+        if ch in 'aeiou': v+=1
+        else: c+=1
+print(v, c)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>s = input().lower()
+V = set('aeiou')
+letters = [ch for ch in s if ch.isalpha()]
+print(sum(ch in V for ch in letters), sum(ch not in V for ch in letters))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 34 -->
+    <div class="problem">
+      <h3>34. Decimal to binary</h3>
+      <div class="meta">Loops</div>
+      <button onclick="toggleSolution('sol34')">👁 Show/Hide Solution</button>
+      <div id="sol34" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>n = int(input())
+if n == 0: print(0)
+else:
+    bits = ''
+    while n:
+        bits = str(n%2) + bits
+        n //= 2
+    print(bits)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>print(bin(int(input()))[2:])</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 35 -->
+    <div class="problem">
+      <h3>35. Binary to decimal</h3>
+      <div class="meta">Loops</div>
+      <button onclick="toggleSolution('sol35')">👁 Show/Hide Solution</button>
+      <div id="sol35" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>s = input().strip()
+val = 0
+for ch in s:
+    val = val*2 + (ch=='1')
+print(val)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>print(int(input().strip(), 2))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 36 -->
+    <div class="problem">
+      <h3>36. Power a^b</h3>
+      <div class="meta">Loops</div>
+      <button onclick="toggleSolution('sol36')">👁 Show/Hide Solution</button>
+      <div id="sol36" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>a,b = map(int, input().split())
+res = 1
+for _ in range(b):
+    res *= a
+print(res)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>a,b = map(int, input().split())
+print(pow(a,b))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 37 -->
+    <div class="problem">
+      <h3>37. Sum of squares 1^2 + 2^2 + ... + n^2</h3>
+      <div class="meta">Loops, Arithmetic</div>
+      <button onclick="toggleSolution('sol37')">👁 Show/Hide Solution</button>
+      <div id="sol37" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>n = int(input())
+s = 0
+for i in range(1, n+1):
+    s += i*i
+print(s)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>n = int(input())
+print(n*(n+1)*(2*n+1)//6)</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 38 -->
+    <div class="problem">
+      <h3>38. Sum of cubes 1^3 + 2^3 + ... + n^3</h3>
+      <div class="meta">Loops, Arithmetic</div>
+      <button onclick="toggleSolution('sol38')">👁 Show/Hide Solution</button>
+      <div id="sol38" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>n = int(input())
+s = 0
+for i in range(1, n+1):
+    s += i**3
+print(s)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>n = int(input())
+print((n*(n+1)//2)**2)</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 39 -->
+    <div class="problem">
+      <h3>39. Print a grid: tables 1..10 (10x10)</h3>
+      <div class="meta">Nested Loops</div>
+      <button onclick="toggleSolution('sol39')">👁 Show/Hide Solution</button>
+      <div id="sol39" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>for i in range(1, 11):
+    for j in range(1, 11):
+        print(i*j, end='\t')
+    print()</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>print('\n'.join('\t'.join(str(i*j) for j in range(1,11)) for i in range(1,11)))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 40 -->
+    <div class="problem">
+      <h3>40. Reverse a string</h3>
+      <div class="meta">Strings</div>
+      <button onclick="toggleSolution('sol40')">👁 Show/Hide Solution</button>
+      <div id="sol40" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>s = input().strip()
+rev = ''
+for ch in s:
+    rev = ch + rev
+print(rev)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>print(input().strip()[::-1])</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 41 -->
+    <div class="problem">
+      <h3>41. Check anagram (two strings)</h3>
+      <div class="meta">Strings</div>
+      <button onclick="toggleSolution('sol41')">👁 Show/Hide Solution</button>
+      <div id="sol41" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>a = input().replace(' ', '').lower()
+b = input().replace(' ', '').lower()
+if len(a)!=len(b):
+    print('No')
+else:
+    da, db = {}, {}
+    for ch in a:
+        da[ch] = da.get(ch,0)+1
+    for ch in b:
+        db[ch] = db.get(ch,0)+1
+    print('Yes' if da==db else 'No')</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>a = sorted(input().replace(' ', '').lower())
+b = sorted(input().replace(' ', '').lower())
+print('Yes' if a==b else 'No')</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 42 -->
+    <div class="problem">
+      <h3>42. Check palindrome number</h3>
+      <div class="meta">Loops/Strings</div>
+      <button onclick="toggleSolution('sol42')">👁 Show/Hide Solution</button>
+      <div id="sol42" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>n = int(input())
+orign = n
+rev = 0
+while n:
+    rev = rev*10 + n%10
+    n //= 10
+print('Yes' if rev==orign else 'No')</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>s = input().strip()
+print('Yes' if s==s[::-1] else 'No')</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 43 -->
+    <div class="problem">
+      <h3>43. Count occurrences of an element in a list</h3>
+      <div class="meta">Lists</div>
+      <button onclick="toggleSolution('sol43')">👁 Show/Hide Solution</button>
+      <div id="sol43" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>arr = list(map(int, input().split()))
+x = int(input())
+c = 0
+for v in arr:
+    if v == x:
+        c += 1
+print(c)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>arr = list(map(int, input().split()))
+x = int(input())
+print(arr.count(x))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 44 -->
+    <div class="problem">
+      <h3>44. Index of first occurrence</h3>
+      <div class="meta">Lists</div>
+      <button onclick="toggleSolution('sol44')">👁 Show/Hide Solution</button>
+      <div id="sol44" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>a = input().split()
+x = input().strip()
+idx = -1
+for i,v in enumerate(a):
+    if v == x:
+        idx = i; break
+print(idx)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>a = input().split(); x = input().strip()
+try:
+    print(a.index(x))
+except ValueError:
+    print(-1)</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 45 -->
+    <div class="problem">
+      <h3>45. Rotate list by k positions (right)</h3>
+      <div class="meta">Lists</div>
+      <button onclick="toggleSolution('sol45')">👁 Show/Hide Solution</button>
+      <div id="sol45" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>a = input().split(); k = int(input())
+k %= len(a)
+for _ in range(k):
+    x = a.pop()
+    a.insert(0, x)
+print(*a)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>a = input().split(); k = int(input())
+k %= len(a)
+print(*(a[-k:]+a[:-k] if k else a))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 46 -->
+    <div class="problem">
+      <h3>46. Remove duplicates (preserve order)</h3>
+      <div class="meta">Lists</div>
+      <button onclick="toggleSolution('sol46')">👁 Show/Hide Solution</button>
+      <div id="sol46" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>a = input().split()
+res = []
+for x in a:
+    if x not in res:
+        res.append(x)
+print(*res)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>a = input().split()
+print(*dict.fromkeys(a))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 47 -->
+    <div class="problem">
+      <h3>47. Print n terms of AP (a, d)</h3>
+      <div class="meta">Loops</div>
+      <button onclick="toggleSolution('sol47')">👁 Show/Hide Solution</button>
+      <div id="sol47" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>a, d, n = map(int, input().split())
+cur = a
+for _ in range(n):
+    print(cur, end=' ')
+    cur += d</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>a, d, n = map(int, input().split())
+print(*[a + i*d for i in range(n)])</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 48 -->
+    <div class="problem">
+      <h3>48. Compute nCr</h3>
+      <div class="meta">Loops/Math</div>
+      <button onclick="toggleSolution('sol48')">👁 Show/Hide Solution</button>
+      <div id="sol48" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>n, r = map(int, input().split())
+# compute factorial via loop
+f = [1]*(n+1)
+for i in range(2, n+1):
+    f[i] = f[i-1]*i
+print(f[n]//(f[r]*f[n-r]))</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>import math
+n, r = map(int, input().split())
+print(math.comb(n, r))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 49 -->
+    <div class="problem">
+      <h3>49. Number triangle pattern</h3>
+      <div class="meta">Patterns, Nested Loops</div>
+      <button onclick="toggleSolution('sol49')">👁 Show/Hide Solution</button>
+      <div id="sol49" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>n = int(input())
+for i in range(1, n+1):
+    for j in range(1, i+1):
+        print(j, end=' ')
+    print()</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>n = int(input())
+print('\n'.join(' '.join(str(j) for j in range(1, i+1)) for i in range(1, n+1)))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 50 -->
+    <div class="problem">
+      <h3>50. FizzBuzz (1..N)</h3>
+      <div class="meta">Conditionals, Loops</div>
+      <button onclick="toggleSolution('sol50')">👁 Show/Hide Solution</button>
+      <div id="sol50" class="solution">
+        <div class="row">
+          <div class="half"><b>Brute Force</b>
+            <pre>n = int(input())
+for i in range(1, n+1):
+    if i%15==0: print('FizzBuzz')
+    elif i%3==0: print('Fizz')
+    elif i%5==0: print('Buzz')
+    else: print(i)</pre>
+          </div>
+          <div class="half"><b>Optimized</b>
+            <pre>n = int(input())
+print('\n'.join('FizzBuzz' if i%15==0 else 'Fizz' if i%3==0 else 'Buzz' if i%5==0 else str(i)
+                for i in range(1, n+1)))</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
